@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<title>Slowfolio — богатей медленно</title>
+<meta name="description" content="Почему пассивные индексные инвестиции работают. Калькулятор, игра, факты.">
+<meta property="og:title" content="Slowfolio"><meta property="og:type" content="website">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Slowfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1e'/%3E%3Cpath d='M6 24 C 12 22, 18 18, 26 8' stroke='%2330d158' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 24 C 14 24, 20 25, 26 26' stroke='%238d8d93' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-dasharray='1 4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFQklEQVR42u3dSVIUQRiG4SyDtaJMzTyoLFwqyiCwAsERPYDXAPQA2HCNPoCiDDJsRNoJ9BYiOKIXwEVGILRdRVdW1pCZ7xeGAdpVtp2P359VIHjd3ZcEIeVSdXBwwKtAyuYULwEBBwEHAQcBBwEHAQcBB7Ek3AQjNAcBBwEHAQcBBwEHAQcBB7E+3AQjNAcBBwEHAQcBBwEHAQcBB7E+3AQjNAcBBwEHAQcBBwEHMe1SlpfA9Jx+evnou38efNJ1Zq+rq5vX1w4W2ol4nZ0XeZVNzJlnV4If8Pv+R/YcyFB/DDgIOKgN3eUBDmtl0BzIAAdhz0GyUxvgsFxGxFsdfCaYAame79mf2K6e7wl7YMTF9To6LvDqZ1yG2oH7E9uMFRKLDMFHZe2rDS0saA5rBwo4nNiEhi0MjbXBhtSqztArg+ZgBwoONqFqVyvcBMtUzj6/qnBUTItIcxgs49e9rcOf44jX3n6eVTG3M+KTQXNkSIbCMscqg+agM2gOAg42oYwVBspWMk+P5kCGb7gJlk7OvbimcNTPux/YcyAjfRngQAY4DJfBpSwyfAsjldoAR6IyFNZY7Shd8drauli5zE6TFGXQHJlOujLAweVJULgJlsX8uPOeqxX7U7PQa6gMcCADHMgABzLAYaGMbAYc6cgo6YkM1oYQwmtt7WRFU+kMCaJmoTebMsDBPiMQR0tLB+saPbWLfWoHfr/9jj0HMgyTAQ5kgAMZ4EAGOJABjmyzUFtjg2SAQ1GGWm2YJQMc6qOkdrEv1GIbJ0MI4TU3t7PqlaRuqV/52G+33pr4V6Y5kAEOZIADGeBABjgMlCFNWCADHEEs1Ba4bqnfDhng8JWhXBvWyABH0CgJ2wE2sZDxmpraMCGEqF8eiHL415tv7HtNaA4NsVIGOP4VhvIC2yrDdRxSRpSBYrEMp3EcNaHmw24ZjuKQFEqWtn55oMLFlg+zXoaLVytHNxnKA8UFGc7hKNGg4MMRFm6NFb9RgoyAOPE1wRpeXpcU9saLoQ7cGy/KY+Xbrm3OTjki4/BtBR9uyhBCeI2NrS6wUI6bLGxuDsnC5XUFR5AM5do4nCPyh8s4bBsrJSaO7igZJe7iYIfBWCnPIqIMly9JrG0OLW1BZ/jiyOVaTHzeuZXB3bFN+UbEU8nzEEvGigQRkYU0gQxLmqOsht2xTWUlyLAER/TxAYuwqYIFMXLPkVsZ1CWDHYY9Y0VvW9AZlowVWIDjmIYoVxywiHGsNDQ0p/IHN64OxXr+Lzdes7pGNkesMmBh6tVK4+pQTDKkCWSYN1biHiJ0hjFjJRkKsDAMh2TxcP3YR9ILI0VkuD5WysoISEQ0mDCmOcLKODFlT1UYKWLCyLGiUUZAW0xOTh++OzeXZwljxKHlv0M2rQ3rkrEzutG0Nuz3uyXPNuDJT0098vut2dknLHwlMewzwQKWPJXzMFaSTnB56HXm1yIUT3abY2d0I4H6UV5mR4qnygUNCRdPWTom9k2VrqUtrKlcraRoInpthD1D9MYyuDkKI8VQPoxri4S326kb0oZD7iLD+lD4565l3kd/3ZVrwyAuOpvDz4e8TU5PmLfn0Ps1wT6PvBJCFNbL/GLY5PMzJz5G7clXcuZYz1Dh0/6/bBL+Am6xXK2oaUhsaYlhl7IGGXJHJ99Sg7jXHFmrh3x+Znr6Mc1BaA4Sc+ukXjbgsGGPDA70JB2vtjbHqhA2pAQcBBwEHAQcBBwEHAQcxOo48d0hCc1BwEHAQcBBwEHAQcBBwEHcDjfBCM1BwEHAQcBBwEHAQcBBbMlf9zc6L4YhnyMAAAAASUVORK5CYII=">
+<style>
+:root{--bg:#f5f5f7;--surface:rgba(255,255,255,.72);--surface2:#fff;--ink:#1d1d1f;--ink2:#3c3c43;--mut:#8a8a8e;--hair:rgba(0,0,0,.08);
+--blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--pink:#ff375f;--purple:#bf5af2;
+--gfill:#e4f8e9;--bfill:#e7f1ff;--ofill:#fff3e0;--pfill:#ffe9ee;
+--shadow:0 1px 3px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--surface:rgba(28,28,30,.72);--surface2:#1c1c1e;--ink:#f5f5f7;--ink2:#d1d1d6;--mut:#8d8d93;--hair:rgba(255,255,255,.1);
+--gfill:#12301c;--bfill:#122036;--ofill:#33240e;--pfill:#361219;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5)}}
+[data-theme="dark"]{--bg:#000;--surface:rgba(28,28,30,.72);--surface2:#1c1c1e;--ink:#f5f5f7;--ink2:#d1d1d6;--mut:#8d8d93;--hair:rgba(255,255,255,.1);--gfill:#12301c;--bfill:#122036;--ofill:#33240e;--pfill:#361219;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:clip}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top);min-height:100dvh}
+.app{max-width:480px;margin:0 auto;padding:20px 20px calc(90px + env(safe-area-inset-bottom))}
+h1{font-size:34px;font-weight:700;letter-spacing:-.6px}
+.sub{color:var(--mut);font-size:15px;margin-top:4px}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
+.tab-content{display:none;animation:fadeIn .3s}
+.tab-content.on{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* tab bar */
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:var(--surface);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);border-top:.5px solid var(--hair);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:50}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:10px;font-weight:500;width:70px;transition:transform .2s cubic-bezier(.32,.72,0,1)}
+.tabbar button:active{transform:scale(.92)}
+.tabbar button.on{color:var(--blue)}
+.tabbar svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* big tiles duolingo-style */
+.tile{border-radius:22px;padding:20px;margin-top:16px;box-shadow:var(--shadow);background:var(--surface2);transition:transform .15s cubic-bezier(.32,.72,0,1)}
+.tile:active{transform:scale(.985)}
+.hero{font-size:44px;font-weight:700;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.btn{display:block;width:100%;padding:16px;border-radius:18px;background:var(--green);color:#04240f;font-size:17px;font-weight:700;text-align:center;transition:transform .15s cubic-bezier(.32,.72,0,1),filter .15s}
+.btn:active{transform:scale(.96);filter:brightness(.92)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.ghost{background:var(--surface2);color:var(--ink);box-shadow:var(--shadow)}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{padding:14px 18px;border-radius:16px;background:var(--surface2);box-shadow:var(--shadow);font-size:16px;font-weight:600;transition:transform .15s cubic-bezier(.32,.72,0,1),background .2s,color .2s;flex:1 1 40%}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--green);color:#04240f}
+input[type=range]{width:100%;accent-color:var(--green);height:34px}
+input[type=number],input[type=text]{font-size:16px;font-family:inherit;background:none;border:none;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums;width:100%;outline:none}
+.meta{font-size:13px;color:var(--mut)}
+.disc{font-size:11px;color:var(--mut);margin-top:14px;line-height:1.4}
+/* onboarding */
+#ob{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto}
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:30px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--hair);transition:background .3s,transform .3s}
+.dots i.on{background:var(--green);transform:scale(1.3)}
+.ob-step{display:none;flex:1;flex-direction:column;animation:slideUp .35s cubic-bezier(.32,.72,0,1)}
+.ob-step.on{display:flex}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ob-q{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.15}
+.ob-big{font-size:56px;font-weight:700;letter-spacing:-2px;text-align:center;margin:34px 0 8px;font-variant-numeric:tabular-nums}
+.ob-foot{margin-top:auto}
+.risk-card{border-radius:20px;padding:18px;margin-top:12px;font-size:17px;font-weight:600;box-shadow:var(--shadow);text-align:left;width:100%;transition:transform .15s cubic-bezier(.32,.72,0,1)}
+.risk-card:active{transform:scale(.95)}
+/* chart */
+.chartbox{margin-top:18px;background:var(--surface2);border-radius:24px;padding:16px 4px 12px;box-shadow:var(--shadow)}
+.chartbox .hrow{padding:0 14px}
+.chartbox svg{width:100%;height:auto;display:block}
+.pt{cursor:pointer}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:13px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.slider-block{margin-top:18px;background:var(--surface2);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.slider-block .lab{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.lab span:last-child{color:var(--green);font-variant-numeric:tabular-nums}
+.tgl{display:flex;justify-content:space-between;align-items:center;margin-top:18px;background:var(--surface2);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);font-size:15px;font-weight:600}
+.sw{width:51px;height:31px;border-radius:16px;background:var(--hair);position:relative;transition:background .25s;flex-shrink:0}
+.sw.on{background:var(--green)}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.32,.72,0,1)}
+.sw.on::after{transform:translateX(20px)}
+/* facts stack */
+.stack{position:relative;height:480px;margin-top:18px}
+.fcard{position:absolute;inset:0;border-radius:26px;padding:26px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .1s linear}
+.fcard.settle{transition:transform .4s cubic-bezier(.32,.72,0,1),opacity .4s}
+.fcard .fh{font-size:40px;font-weight:700;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.fcard .ft{font-size:16px;font-weight:700;margin-top:2px}
+.fcard .fb{font-size:15px;line-height:1.45;margin-top:12px;color:var(--ink2);overflow-y:auto;overscroll-behavior:contain}
+.fcard .fs{margin-top:auto;padding-top:10px}
+.stamp{position:absolute;top:22px;right:22px;font-size:15px;font-weight:800;padding:6px 12px;border-radius:12px;border:2.5px solid var(--green);color:var(--green);transform:rotate(12deg);opacity:0}
+.hint-swipe{text-align:center;font-size:13px;color:var(--mut);margin-top:12px}
+/* game */
+.gcase{background:var(--surface2);border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-top:16px;animation:slideUp .35s cubic-bezier(.32,.72,0,1)}
+.gyear{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--orange)}
+.gtitle{font-size:22px;font-weight:700;letter-spacing:-.5px;margin-top:6px}
+.gtext{font-size:15px;line-height:1.45;color:var(--ink2);margin-top:10px}
+.gopt{display:block;width:100%;text-align:left;padding:15px 16px;border-radius:16px;margin-top:10px;font-size:16px;font-weight:600;box-shadow:var(--shadow);background:var(--bfill);transition:transform .15s cubic-bezier(.32,.72,0,1)}
+.gopt:active{transform:scale(.96)}
+.gbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;font-weight:600;color:var(--mut)}
+.coins{color:var(--orange);font-variant-numeric:tabular-nums}
+
+.qbtn{width:26px;height:26px;border-radius:50%;background:var(--hair);color:var(--mut);font-size:13px;font-weight:800;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.qbtn:active{transform:scale(.85)}
+.mrow{display:flex;align-items:center;gap:12px;background:var(--surface2);border-radius:18px;padding:14px 14px 14px 16px;margin-top:12px;box-shadow:var(--shadow)}
+.mrow .mi{font-size:22px;flex-shrink:0;width:28px;text-align:center}
+.mrow .mt{flex:1;font-size:15px;font-weight:600;line-height:1.3}
+.mrow .mt b{color:var(--green)}
+.mrow.lock{opacity:.55}
+.mrow.lock .mi{filter:grayscale(1)}
+.sl-wrap{position:relative}
+.sl-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:16px;padding:0 2px}
+.sl-target{position:absolute;top:-2px;width:2px;height:38px;background:var(--orange);pointer-events:none;border-radius:1px}
+.sl-target::after{content:attr(data-lbl);position:absolute;top:auto;bottom:-15px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--orange);white-space:nowrap;background:var(--surface2);padding:0 4px;border-radius:6px}
+/* game v2 & locks */
+.gopt{position:relative;overflow:hidden;transition:transform .15s cubic-bezier(.32,.72,0,1),background .35s,color .35s}
+.gopt.good{background:var(--green);color:#04240f}
+.gopt.bad{background:var(--pink);color:#fff}
+.gopt.dim{opacity:.45;pointer-events:none}
+.gopt .tag{float:right;font-size:12px;font-weight:800;letter-spacing:.5px;opacity:.65}
+.gexp{font-size:15px;line-height:1.5;color:var(--ink2);margin-top:14px;background:var(--bg);border-radius:16px;padding:14px;animation:slideUp .35s cubic-bezier(.32,.72,0,1)}
+.gnext{margin-top:14px;transition:opacity .35s,transform .15s}
+.gnext[disabled]{opacity:.35;pointer-events:none}
+.spark{width:100%;height:72px;margin-top:12px;background:var(--bg);border-radius:14px;padding:6px}
+.spark path{stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lockblk{opacity:.6}
+.lockblk input{pointer-events:none;filter:grayscale(1)}
+.icbtn{width:40px;height:40px;border-radius:50%;background:var(--surface2);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.icbtn:active{transform:scale(.9) rotate(30deg)}
+.icbtn svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start}
+.firetile{margin-top:18px;border-radius:24px;padding:20px;background:linear-gradient(135deg,var(--gfill),var(--ofill));box-shadow:var(--shadow)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--surface2);border-radius:38px 38px 0 0;transform:translateY(100%);transition:transform .38s cubic-bezier(.32,.72,0,1);z-index:90;max-height:calc(85vh - env(safe-area-inset-top));max-height:calc(100dvh - env(safe-area-inset-top) - 34px);display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sh-head{padding:10px 20px 12px;text-align:center;position:relative;flex-shrink:0}
+.sh-head::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--hair);margin:0 auto 10px}
+.sh-head h3{font-size:22px;font-weight:700;letter-spacing:-.5px}
+.sh-x{position:absolute;right:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--hair);font-size:15px;color:var(--mut);transition:transform .15s}
+.sh-x:active{transform:scale(.9)}
+.sh-body{padding:6px 22px 20px;overflow-y:auto;overscroll-behavior:contain}
+.sh-foot{padding:12px 20px calc(16px + env(safe-area-inset-bottom));flex-shrink:0}
+/* tree */
+.branch{margin-top:22px}
+.branch h2{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.node{display:flex;align-items:center;gap:14px;background:var(--surface2);border-radius:18px;padding:14px 16px;margin-top:10px;box-shadow:var(--shadow);transition:transform .15s cubic-bezier(.32,.72,0,1)}
+.node:active{transform:scale(.97)}
+.node .ic{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--hair);color:var(--mut);font-size:18px}
+.node.done .ic{background:var(--green);color:#04240f}
+.node .nt{font-size:15px;font-weight:600}
+.node .nm{font-size:12px;color:var(--mut);margin-top:1px}
+.node.lock{opacity:.55}
+.seedbar{display:flex;align-items:center;justify-content:space-between;background:var(--gfill);border-radius:20px;padding:16px 18px;margin-top:16px}
+.seedbar .n{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green)}
+.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;font-size:14px;font-weight:600;opacity:0;transition:all .3s cubic-bezier(.32,.72,0,1);z-index:200;width:calc(100vw - 48px);max-width:432px;text-align:left;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.seedpop{animation:pop .4s cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="ob"></div>
+<div class="app">
+  <div class="tab-content on" id="tab0"></div>
+  <div class="tab-content" id="tab1"></div>
+  <div class="tab-content" id="tab2"></div>
+  <div class="tab-content" id="tab3"></div>
+</div>
+<nav class="tabbar">
+  <button class="on" data-t="0"><svg viewBox="0 0 24 24"><path d="M4 18 C 9 16,14 12,20 5"/><path d="M4 18 C 10 18,15 19,20 20" stroke-dasharray="1 3"/></svg>Прогноз</button>
+  <button data-t="1"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 12l2 2 4-5"/></svg>Игра</button>
+  <button data-t="2"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 1 4 12.7V18a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-2.3A7 7 0 0 1 12 3z"/><path d="M10 22h4"/></svg>Факты</button>
+  <button data-t="3"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 9c0-4 3-6 7-6-1 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 .8 3.5 2.7 5 6 5z"/></svg>Дерево</button>
+</nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="sh-head"><h3 id="shTitle"></h3><button class="sh-x" id="shX">✕</button></div><div class="sh-body" id="shBody"></div><div class="sh-foot" id="shFoot"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ---------- state ---------- */
+const DEF={age:25,income:100000,goal:0,horizon:20,risk:1,rate:30,eq:70,years:20,idx:true,seeds:0,facts:[],cases:{},ob:false};
+let S=Object.assign({},DEF,JSON.parse(localStorage.getItem('slowfolio')||'{}'));
+const save=()=>localStorage.setItem('slowfolio',JSON.stringify(S));
+const $=id=>document.getElementById(id);
+const fmt=n=>{if(n>=1e6)return (n/1e6).toFixed(1).replace('.',',')+' млн ₽';if(n>=1e3)return Math.round(n/1e3)+' тыс ₽';return Math.round(n)+' ₽'};
+let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)};
+const addSeeds=(n,why,silent)=>{S.seeds=Math.max(0,S.seeds+n);save();if(!silent)toast((n>0?'+':'')+n+' 🌱 '+why);renderTree();$('seedTop')&&($('seedTop').textContent=S.seeds)};
+/* ---------- sheet ---------- */
+const openSheet=(title,bodyHTML,footHTML)=>{$('shTitle').textContent=title;$('shBody').innerHTML=bodyHTML;$('shFoot').innerHTML=footHTML||'';$('sheet').classList.add('on');$('scrim').classList.add('on')};
+const closeSheet=()=>{$('sheet').classList.remove('on');$('scrim').classList.remove('on')};
+$('shX').onclick=closeSheet;$('scrim').onclick=closeSheet;
+const confirmSheet=(title,text,btn,color)=>new Promise(res=>{openSheet(title,`<p style="font-size:15px;line-height:1.45;color:var(--ink2)">${text}</p>`,`<button class="btn" id="cOk" style="background:${color||'var(--pink)'};color:#fff">${btn}</button><button class="btn ghost" id="cNo" style="margin-top:10px">Отмена</button>`);$('cOk').onclick=()=>{closeSheet();res(true)};$('cNo').onclick=()=>{closeSheet();res(false)}});
+/* ---------- math ---------- */
+/* Модель на реальных данных РФ: индекс Мосбиржи полной доходности (MCFTR) дал ~5,3% годовых
+   сверх инфляции за 20 лет (+182% реальных за 2004–2024); вклад исторически ≈ инфляция.
+   Портфель: реально 1% + доля акций × 4,5% — чуть консервативнее истории MCFTR. */
+function simulate(income,rate,eq,years,idx){
+  const infl=0.05, realR=0.01+eq/100*0.045, nomR=realR+infl;
+  let real=0,nom=0,mat=0,contrib=income*rate/100*12,c=contrib,pts=[];
+  for(let y=1;y<=years;y++){
+    real=(real+c/Math.pow(1+infl,y))*(1+realR);
+    nom=(nom+c)*(1+nomR);
+    mat+=c;
+    if(idx)c=contrib*Math.pow(1+infl,y);
+    pts.push({y,real,nom,matReal:mat/Math.pow(1+infl,y),matNom:mat});
+  }
+  return pts;
+}
+/* ---------- ONBOARDING ---------- */
+const GOALS=['Свобода от работы','Квартира','Пенсия без нищеты','Просто чтоб было'];
+function buildOB(){
+  if(S.ob){$('ob').style.display='none';return}
+  let step=0,tmp={age:25,income:100000,goal:0,horizon:20,risk:1};
+  const ob=$('ob');
+  const draw=()=>{
+    const dots='<div class="dots">'+[0,1,2,3,4,5].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')+'</div>';
+    const steps=[
+      `<div class="ob-step on"><p class="ob-q">Сколько тебе лет?</p><div class="ob-big" id="obAge">${tmp.age}</div><input type="range" min="18" max="70" value="${tmp.age}" id="obAgeR"><p class="meta" style="text-align:center;margin-top:10px">Чем раньше начнёшь, тем меньше придётся откладывать. Сейчас покажем почему.</p><div class="ob-foot"><button class="btn" id="obNext">Дальше</button></div></div>`,
+      `<div class="ob-step on"><p class="ob-q">Сколько получаешь в месяц?</p><div class="ob-big" id="obInc">${fmt(tmp.income)}</div><input type="range" min="30000" max="1000000" step="10000" value="${tmp.income}" id="obIncR"><p class="meta" style="text-align:center;margin-top:10px">Число останется в твоём телефоне. Мы его даже не видим — у нас нет сервера.</p><div class="ob-foot"><button class="btn" id="obNext">Дальше</button></div></div>`,
+      `<div class="ob-step on"><p class="ob-q">На что копим?</p><div class="chip-row">${GOALS.map((g,i)=>`<button class="chip ${tmp.goal===i?'on':''}" data-g="${i}">${g}</button>`).join('')}</div><div class="ob-foot"><button class="btn" id="obNext">Дальше</button></div></div>`,
+      `<div class="ob-step on"><p class="ob-q">Когда деньги должны заработать на тебя?</p><div class="chip-row">${[5,10,20,30].map(h=>`<button class="chip ${tmp.horizon===h?'on':''}" data-h="${h}">${h}${h===30?'+':''} лет</button>`).join('')}</div><p class="meta" style="margin-top:14px">Спойлер: чем дольше, тем скучнее и богаче.</p><div class="ob-foot"><button class="btn" id="obNext">Дальше</button></div></div>`,
+      `<div class="ob-step on"><p class="ob-q">Рынок упал на 30%. Твои деньги тоже. Что делаешь?</p>
+        <button class="risk-card" style="background:var(--pfill)" data-r="0">Продаю всё, пока не стало хуже</button>
+        <button class="risk-card" style="background:var(--bfill)" data-r="1">Ничего. Закрываю приложение до весны</button>
+        <button class="risk-card" style="background:var(--gfill)" data-r="2">Докупаю. Распродажа же</button>
+      <div class="ob-foot"></div></div>`,
+      `<div class="ob-step on"><p class="ob-q">Честно о главном</p>
+      <div class="tile" style="background:var(--pfill)"><b>Проблема.</b> «Копить всю жизнь? Страшно, сложно, не для меня, и времени нет» — четыре мифа в одной фразе. Из-за них 53% ровесников не откладывают вообще.</div>
+      <div class="tile" style="background:var(--gfill)"><b>Решение.</b> Портфель индексных фондов. Не надо выбирать акции, ловить момент и читать новости: покупаешь в любой день месяца, главное — каждый месяц откладывать свой процент от дохода. Остальное делает время.</div>
+      <p class="meta" style="margin-top:14px">Ради чего — сейчас увидишь на графике. Игра натренирует нервы, Факты добьют мифы цифрами, Дерево покажет прогресс.</p>
+      <div class="ob-foot"><button class="btn" id="obFin">Показать мою вилку</button></div></div>`];
+    ob.innerHTML=dots+steps[step];
+    if(step===0){$('obAgeR').oninput=e=>{tmp.age=+e.target.value;$('obAge').textContent=tmp.age}}
+    if(step===1){$('obIncR').oninput=e=>{tmp.income=+e.target.value;$('obInc').textContent=fmt(tmp.income)}}
+    if(step===2){ob.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tmp.goal=+b.dataset.g;draw()})}
+    if(step===3){ob.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{tmp.horizon=+b.dataset.h;draw()})}
+    if(step===5){$('obFin').onclick=finish}
+    if(step===4){ob.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{tmp.risk=+b.dataset.r;step=5;draw()})}
+    const nx=$('obNext');if(nx)nx.onclick=()=>{step++;draw()};
+  };
+  const finish=()=>{
+    Object.assign(S,tmp,{ob:true,years:tmp.horizon,eq:[40,70,90][tmp.risk]});
+    save();$('ob').style.display='none';addSeeds(20,'за знакомство');renderForecast();
+  };
+  draw();
+}
+/* ---------- FORECAST ---------- */
+function chartSVG(pts){
+  const W=440,H=320,P=26;
+  const maxV=Math.max(...pts.map(p=>p.nom))*1.05;
+  const x=i=>P+i/(pts.length-1)*(W-P*2);
+  const y=v=>H-P/2-(v/maxV)*(H-P*1.5);
+  const path=key=>pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p[key]).toFixed(1)).join(' ');
+  const marks=[3,5,10,15,20,30].filter(m=>m<=pts.length);
+  return `<svg viewBox="0 0 ${W} ${H}">
+    <path d="${path('nom')} L ${x(pts.length-1)} ${H-P/2} L ${P} ${H-P/2} Z" fill="var(--gfill)" opacity=".6"/>
+    <path d="${path('matNom')}" stroke="var(--mut)" stroke-width="2" fill="none" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="${path('nom')}" stroke="var(--green)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    ${marks.map(m=>{const p=pts[m-1];return `<g class="pt" data-y="${m}"><circle cx="${x(m-1)}" cy="${y(p.nom)}" r="12" fill="var(--surface2)" stroke="var(--green)" stroke-width="3"/><text x="${x(m-1)}" y="${H-8}" font-size="14" font-weight="600" fill="var(--mut)" text-anchor="middle">${m}</text></g>`}).join('')}
+    ${window._fireYear&&window._fireYear<=pts.length?(()=>{const fp=pts[window._fireYear-1];return `<text x="${x(window._fireYear-1)}" y="${y(fp.nom)-20}" font-size="20" text-anchor="middle">\u{1F525}</text>`})():''}
+  </svg>`;
+}
+const UNLOCK={
+ fire:{ok:()=>S.facts.length>=1,how:'Прочитай 1 факт — узел «Сложный процент» в Дереве'},
+ idx:{ok:()=>S.facts.length>=3,how:'Прочитай 3 факта — узел «Инфляция» в Дереве'},
+ eq:{ok:()=>S.seeds>=50,how:'Накопи 50 зёрен — узел «Акции + облигации» в Дереве'}};
+function fireYears(){ /* классический FIRE: капитал = 25 годовых РАСХОДОВ; расходы = доход − взнос */
+  const target=S.income*(1-S.rate/100)*12*25;
+  const pts=simulate(S.income,S.rate,S.eq,50,S.idx);
+  const y=pts.findIndex(p=>p.real>=target)+1;
+  return y||null;
+}
+function minRateForFire(years,eq){
+  for(let r=10;r<=80;r++){
+    const target=S.income*(1-r/100)*12*25;
+    const pts=simulate(S.income,r,eq,years,S.idx);
+    if(pts.length&&pts[pts.length-1].real>=target)return r;
+  }
+  return null;
+}
+const EXPL={
+ why:['Проблема → решение','«Копить всю жизнь? Страшно, сложно, не для меня, нужно время и особый ум» — четыре мифа в одной фразе. Из-за них большинство ровесников не откладывает вообще.<br><br><b>Решение скучное и потому рабочее:</b> портфель индексных фондов. Не надо выбирать акции, ловить момент входа и читать новости — покупаешь в любой день месяца, главное, каждый месяц откладывать свой процент от дохода. Остальное делают время и сложный процент.<br><br>Ради чего — на графике: тапни точки и посмотри, во что превращается скучная регулярность. Игра тренирует нервы на настоящих кризисах, Факты добивают мифы цифрами, Дерево фиксирует прогресс. Всё приложение об одном: это проще, чем кажется, и оно того стоит.',''],
+ fire:['Правило 4%','Капитал в 25 годовых расходов по правилу 4% даёт пассивный доход, покрывающий жизнь целиком: если снимать 4% в год, на исторических данных портфель не заканчивается десятилетиями. Расходы считаем честно: всё, что не откладываешь.<br><br>Взнос работает дважды: растит капитал и одновременно снижает планку — меньше тратишь, меньше и нужно. Поэтому срок зависит от <b>доли</b> взноса, а не от размера зарплаты: 100 и 300 тысяч в месяц придут к цели одновременно при одном проценте.','Trinity study, правило 4%'],
+ chart:['Как читать график','Зелёная линия — портфель с учётом реальной покупательной способности. Серый пунктир — те же деньги, просто отложенные наличными: инфляция потихоньку их подъедает. Огонёк 🔥 отмечает год, в который капитал по правилу 4% обгонит зарплату.<br><br>Тапни любую точку 3/5/10/15/20/30 лет — покажем сумму в зарплатах и годах жизни без работы.',''],
+ backtest:['Бэктест: Россия, не теория','«В России это не работает» — частая отговорка. Индекс Мосбиржи с дивидендами (MCFTR) за 20 лет вырос на <b>+182% сверх инфляции</b> — около 5,3% реальных в год, пережив 2008, 2014, 2020 и 2022. Вклад шёл вровень с инфляцией: сохранял, не умножал. Наличные потеряли больше половины покупательной силы.<br><br>Погодовой бэктест с ребалансировкой акции/облигации/золото — в следующей версии: нужна таблица годовых доходностей по каждому классу, пока новичка это скорее запутает, чем прояснит.','Мосбиржа (MCFTR), Росстат, ЦБ РФ · 2004–2024'],
+ rate:['Взнос','Доля дохода, которую откладываешь каждый месяц. Самый мощный рычаг во всей модели: увеличить взнос с 30% до 50% сокращает путь к FIRE почти на десятилетие — сильнее, чем любые манёвры с доходностью.',''],
+ eq:['Доля акций','Остальное — облигации. Больше акций — выше ожидаемый рост и глубже просадки по пути. Меньше акций — спокойнее, но и медленнее.',''],
+ years:['Горизонт','Время — главный ингредиент сложного процента. Вторая половина срока обычно приносит больше, чем вся первая: проценты начинают начисляться на проценты.',''],
+ idx:['Автоповышение взноса','Взнос растёт вместе с инфляцией. В реальных деньгах откладываешь одну и ту же долю, номинально сумма просто больше — иначе взнос незаметно «усыхает» из года в год.','']};
+function showExpl(key){const e=EXPL[key];openSheet(e[0],`<p style="font-size:15px;line-height:1.5;color:var(--ink2)">${e[1]}</p>${e[2]?`<p class="meta" style="margin-top:10px">${e[2]}</p>`:''}`,`<button class="btn" onclick="document.getElementById('shX').click()">Понятно</button>`)}
+function renderForecast(){
+  const pts=simulate(S.income,S.rate,S.eq,S.years,S.idx);
+  const fy=fireYears();window._fireYear=fy;
+  const uf=UNLOCK.fire.ok(),ui=UNLOCK.idx.ok(),ue=UNLOCK.eq.ok();
+  const needRate=minRateForFire(S.years,S.eq);
+  const rateTickPct=needRate&&needRate<=50?((needRate-10)/(50-10)*100):null;
+  const yearsTickPct=(fy&&fy<=40)?((fy-5)/(40-5)*100):null;
+  $('tab0').innerHTML=`
+  <div class="hrow"><div><h1>Прогноз</h1><p class="sub">Откладывая ${S.rate}% дохода каждый месяц</p></div>
+  <button class="icbtn" id="setBtn" aria-label="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2.1-1.2L14 3h-4l-.5 2.7a7 7 0 0 0-2.1 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1c.6.5 1.3.9 2.1 1.2L10 21h4l.5-2.7a7 7 0 0 0 2.1-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></button></div>
+  <div class="mrow" style="margin-top:14px"><div class="mi">💡</div><div class="mt">Страшно и сложно? Мифы. Вот проблема и решение</div><button class="qbtn" data-x="why">?</button></div>
+  <div class="chartbox">${chartSVG(pts)}
+    <div class="hrow"><div class="legend"><span><b style="background:var(--green)"></b>Портфель</span><span><b style="background:var(--mut)"></b>Матрас</span>${fy&&fy<=S.years?'<span>🔥 FIRE</span>':''}</div><button class="qbtn" data-x="chart">?</button></div>
+  </div>
+  <div class="mrow ${uf?'':'lock'}">
+    <div class="mi">${uf?'🔥':'🔒'}</div>
+    <div class="mt">${uf?(fy?`FIRE через <b>${fy} лет</b>`:'FIRE не уложится в 50 лет — подними взнос'):UNLOCK.fire.how}</div>
+    <button class="qbtn" data-x="fire">?</button>
+  </div>
+  <div class="slider-block"><div class="hrow"><span style="font-size:15px;font-weight:600">Взнос</span><button class="qbtn" data-x="rate">?</button></div>
+    <div class="lab" style="margin-top:2px"><span></span><span>${S.rate}%</span></div>
+    <div class="sl-wrap">${needRate&&rateTickPct!==null?`<div class="sl-target" style="left:calc(${rateTickPct}% )" data-lbl="мин. ${needRate}%"></div>`:''}<input type="range" min="10" max="50" value="${S.rate}" data-k="rate"></div>
+    <div class="sl-ticks"><span>10%</span><span>50%</span></div>
+    ${needRate?`<p class="meta" style="margin-top:6px">Для FIRE за ${S.years} лет нужно от <b style="color:var(--orange)">${needRate}%</b></p>`:`<p class="meta" style="margin-top:6px">За ${S.years} лет FIRE не уложится даже при 50% — увеличь горизонт</p>`}
+  </div>
+  <div class="slider-block ${ue?'':'lockblk'}"><div class="hrow"><span style="font-size:15px;font-weight:600">${ue?'':'🔒 '}Доля акций</span><button class="qbtn" data-x="eq">?</button></div>
+    <div class="lab" style="margin-top:2px"><span></span><span>${S.eq}%</span></div>
+    <input type="range" min="0" max="100" step="5" value="${S.eq}" ${ue?'data-k="eq"':'disabled'}>
+    <div class="sl-ticks"><span>0%</span><span>100%</span></div>
+    ${!ue?`<p class="meta" style="margin-top:6px">${UNLOCK.eq.how}</p>`:''}
+  </div>
+  <div class="slider-block"><div class="hrow"><span style="font-size:15px;font-weight:600">Горизонт</span><button class="qbtn" data-x="years">?</button></div>
+    <div class="lab" style="margin-top:2px"><span></span><span>${S.years} лет</span></div>
+    <div class="sl-wrap">${yearsTickPct!==null?`<div class="sl-target" style="left:calc(${yearsTickPct}% )" data-lbl="🔥 ${fy}"></div>`:''}<input type="range" min="5" max="40" value="${S.years}" data-k="years"></div>
+    <div class="sl-ticks"><span>5</span><span>40</span></div>
+  </div>
+  <div class="tgl ${ui?'':'lockblk'}"><div>${ui?'':'🔒 '}Автоповышение<br><span class="meta">${ui?'Взнос растёт с инфляцией':UNLOCK.idx.how}</span></div>${ui?`<div class="sw ${S.idx?'on':''}" id="swIdx"></div>`:'<div class="sw"></div>'}</div>
+  <div class="mrow" style="background:var(--gfill)">
+    <div class="mi">🇷🇺</div>
+    <div class="mt">Бэктест: индекс РФ <b>+182%</b> сверх инфляции за 20 лет</div>
+    <button class="qbtn" data-x="backtest">?</button>
+  </div>
+  <p class="disc">Конструктор для объяснения принципов, не персональная инвестиционная рекомендация. Прошлая доходность не обещает будущую.</p>
+  <button class="btn ghost" id="resetAll" style="margin-top:18px;color:var(--pink)">Сбросить прогресс</button>`;
+  $('tab0').querySelectorAll('input[data-k]').forEach(r=>{r.oninput=e=>{S[r.dataset.k]=+e.target.value;save();renderForecast()}});
+  const sw=$('swIdx');if(sw)sw.onclick=()=>{S.idx=!S.idx;save();renderForecast()};
+  $('setBtn').onclick=openSettings;
+  $('tab0').querySelectorAll('.qbtn').forEach(b=>b.onclick=()=>showExpl(b.dataset.x));
+  $('tab0').querySelectorAll('.lockblk,.mrow.lock').forEach(el=>el.addEventListener('click',ev=>{
+    if(ev.target.closest('.qbtn'))return;
+    const k=el.classList.contains('mrow')?'fire':(el.querySelector('[data-k]')===null&&el.classList.contains('tgl')?'idx':'eq');
+    toast('🔒 '+UNLOCK[k].how);
+  }));
+  $('resetAll').onclick=async()=>{if(await confirmSheet('Сбросить прогресс','Профиль, зёрна и результаты игры будут стёрты. Тема останется.','Сбросить')){const th=document.documentElement.dataset.theme;localStorage.removeItem('slowfolio');S=Object.assign({},DEF);if(th)document.documentElement.dataset.theme=th;location.reload()}};
+  $('tab0').querySelectorAll('.pt').forEach(g=>g.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    const m=+g.dataset.y,p=pts[m-1];
+    const spend=S.income*(1-S.rate/100);
+    const goalTile=[
+      ()=>`Это <b>${(p.real/(spend*12)).toFixed(1).replace('.',',')} лет жизни без работы</b> — по твоим текущим расходам.`,
+      ()=>`Это <b>${(p.real/8e6).toFixed(1).replace('.',',')} квартиры</b> по 8 млн — в сегодняшних ценах, инфляция уже вычтена.`,
+      ()=>`Частная пенсия по правилу 4%: <b>${fmt(p.real*0.04/12)} в месяц</b> в сегодняшних деньгах — примерно ${Math.round(p.real*0.04/12/25000)} государственных.`,
+      ()=>`Подушка на <b>${Math.round(p.real/spend)} месяцев</b> жизни без дохода. Спокойствие оптом.`][S.goal]();
+    const topTile=p.real>=spend*12*25?'Правило 4%: это финансовая независимость. По опросам, до неё в России добираются единицы процентов.':p.real>=S.income*60?'Больше, чем накопления примерно 95% сверстников: у большинства подушка меньше трёх месячных доходов.':p.real>=S.income*12?'Капитал больше годового дохода — по опросам это уже верхние ~20%: у 38% людей сбережений нет совсем.':'Уже больше, чем у 38% людей — у них сбережений нет вообще.';
+    openSheet('Через '+m+' лет',
+    `<div class="hero" style="color:var(--green)">${fmt(p.nom)}</div>
+     <p class="meta">на бумаге · в реальных деньгах это <b style="color:var(--ink)">${fmt(p.real)}</b></p>
+     <div class="tile" style="background:var(--gfill);box-shadow:none">${goalTile}</div>
+     <div class="tile" style="background:var(--bfill);box-shadow:none">Под матрасом лежало бы ${fmt(p.matNom)} — как ${fmt(p.matReal)} сегодняшних.</div>
+     <div class="tile" style="background:var(--ofill);box-shadow:none">${topTile}</div>
+     <p class="meta" style="margin-top:12px">Денежный стресс в опросах — источник хронического стресса №1: сон, давление, отношения. Подушка лечит его лучше подкастов про успех.</p>`,
+    `<button class="btn" onclick="document.getElementById('shX').click()">Понятно</button>`);
+  }));
+}
+function openSettings(){
+  openSheet('Данные профиля',
+  `<p class="meta">Эти вводные питают расчёт. Меняй — прогноз пересчитается сразу.</p>
+   <div class="slider-block" style="box-shadow:none;background:var(--bg)"><div class="lab"><span>Возраст</span><span id="stAge">${S.age}</span></div><input type="range" min="18" max="70" value="${S.age}" data-s="age"><p class="meta" style="margin-top:6px">На математику не влияет — влияет на тебя: каждый год ожидания сдвигает огонёк вправо.</p></div>
+   <div class="slider-block" style="box-shadow:none;background:var(--bg)"><div class="lab"><span>Доход в месяц</span><span id="stInc">${fmt(S.income)}</span></div><input type="range" min="30000" max="1000000" step="10000" value="${S.income}" data-s="income"><p class="meta" style="margin-top:6px">Задаёт размер взноса в рублях. Срок до FIRE зависит от процента, а не от суммы.</p></div>
+   <div style="margin-top:14px"><p class="meta">Цель — меняет, в чём измеряем будущий капитал при тапе на точки графика</p><div class="chip-row">${GOALS.map((g,i)=>`<button class="chip ${S.goal===i?'on':''}" data-g="${i}" style="font-size:14px;padding:10px 12px;flex:1 1 45%">${g}</button>`).join('')}</div></div>
+   <div class="slider-block" style="box-shadow:none;background:var(--bg)"><div class="lab"><span>Риск-профиль</span><span id="stRisk">${['осторожный','умеренный','смелый'][S.risk]}</span></div><input type="range" min="0" max="2" value="${S.risk}" data-s="risk"><p class="meta" style="margin-top:6px">Задаёт стартовую долю акций: 40 / 70 / 90%. Точная настройка — ползунком в прогнозе после разблокировки.</p></div>`,
+  `<button class="btn" id="stOk">Готово</button>`);
+  $('shBody').querySelectorAll('input[data-s]').forEach(r=>r.oninput=()=>{
+    S[r.dataset.s]=+r.value;
+    if(r.dataset.s==='risk')S.eq=[40,70,90][S.risk];
+    save();
+    $('stAge').textContent=S.age;$('stInc').textContent=fmt(S.income);$('stRisk').textContent=['осторожный','умеренный','смелый'][S.risk];
+  });
+  $('shBody').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();openSettings()});
+  $('stOk').onclick=()=>{closeSheet();renderForecast()};
+}
+/* ---------- FACTS (tinder swipe) ---------- */
+const FACTS=[
+{h:'9 из 10',t:'Профи проигрывают роботу',b:'Представь: 100 умных дядь в костюмах 15 лет выбирают лучшие акции за большие деньги. А рядом стоит калькулятор, который тупо покупает всё подряд — весь рынок целиком. Через 15 лет калькулятор обыграл примерно 90 дядь из 100.<br><br>Это не шутка, это отчёт SPIVA — его публикуют каждый год с 2002-го. В 2025-м проиграли 79% фондов только за один год. А среди 22 категорий фондов не нашлось ни одной, где большинство управляющих обогнало бы индекс на дистанции 15 лет. Ни одной.',s:'SPIVA U.S. Scorecard, S&P Dow Jones Indices',c:'gfill'},
+{h:'Монетка',t:'Победитель не повторяет',b:'Ладно, а если найти те 10 фондов из 100, которые выиграли? Плохие новости: S&P проверили и это. Из фондов, попавших в верхнюю половину в 2021-м, через четыре года там осталась горстка — меньше, чем выпало бы при подбрасывании монетки.<br><br>Вчерашний чемпион — это чаще везение, чем талант. А везение не продаётся.',s:'U.S. Persistence Scorecard, S&P DJI',c:'bfill'},
+{h:'−30 000 $',t:'Комиссия — тихий воришка',b:'Разница между комиссией 1% и 0,25% выглядит смешно. Но комиссия кусает каждый год, и укусы складываются. Регулятор SEC посчитал: вложи 100 тысяч на 20 лет — и «маленькая» разница съест около 30 тысяч. Треть стартовой суммы.<br><br>Правило простое: доходность тебе никто не обещает, а комиссию ты платишь всегда.',s:'SEC Investor Bulletin: How Fees Affect Your Portfolio',c:'ofill'},
+{h:'10 из 5000',t:'Пропустил 10 дней — потерял половину',b:'За 20 лет рынок открыт примерно 5000 дней. Почти весь рост приносят считаные лучшие. JP Morgan посчитал: 10 000 $ в индексе за 20 лет превратились в 64 844 $. У того, кто пересидел всего 10 лучших дней, — в 32 000 $.<br><br>Коварство: 7 из 10 лучших дней случились в пределах двух недель от худших. Выскочил в панике — пропустил отскок. Поэтому взрослые не угадывают дни. Они просто не выходят.',s:'J.P. Morgan AM, Guide to Retirement, S&P 500 TR 2004–2024',c:'pfill'},
+{h:'−50%',t:'Инфляция ест спящие деньги',b:'Деньги под матрасом не «лежат» — они худеют. При инфляции 5% в год через 15 лет твой миллион будет покупать примерно как сегодняшние полмиллиона.<br><br>Матрас — это не «безопасно». Это медленный гарантированный убыток. Единственный способ его обогнать — заставить деньги работать.',s:'Арифметика: 1/1,05¹⁵ ≈ 0,48',c:'bfill'},
+{h:'Два вида',t:'Инвестор и трейдер',b:'Трейдер пытается угадать, что будет завтра. Купить утром, продать вечером, обмануть остальных трейдеров. Проблема: по другую сторону каждой его сделки сидит такой же умный, только с суперкомпьютером.<br><br>Инвестор не угадывает. Он покупает весь рынок и ждёт годами, пока компании работают и растут. Трейдер соревнуется с профессионалами. Инвестор — только со своим терпением.',s:'Sharpe, «The Arithmetic of Active Management», 1991',c:'gfill'},
+{h:'53%',t:'Половина сверстников на нуле',b:'В России 38% людей вообще не имеют сбережений, а среди молодёжи 18–24 лет таких 53% — больше половины. У тех, кто копит, подушки в среднем хватает на 4 месяца без зарплаты. До инвестиций доходят всего 5–6%.<br><br>Что это значит для тебя: начал регулярно откладывать хоть что-то — уже обогнал половину ровесников. Начал инвестировать по плану — вошёл в верхние проценты. Планка, честно говоря, невысокая.',s:'SuperJob 2025, hh.ru × Ренессанс 2026, ВЦИОМ 2025, ПСБ × НАФИ 2025',c:'gfill'},
+{h:'+182%',t:'Российский рынок: проверено на месте',b:'«В России это не работает» — любимая отговорка. Проверим. Индекс Мосбиржи с дивидендами (MCFTR) за 20 лет вырос на 182% сверх инфляции — около 5,3% реальных в год. За эти 20 лет случились 2008, 2014, 2020 и 2022 — рынок каждый раз падал и каждый раз восстанавливался.<br><br>Вклад за то же время в среднем шёл вровень с инфляцией: деньги сохранял, но не умножал. Наличные под матрасом потеряли больше половины покупательной силы.',s:'Мосбиржа (MCFTR), Росстат (ИПЦ), ЦБ РФ, 2004–2024',c:'ofill'},
+{h:'99%',t:'Магия второй половины',b:'Уоррен Баффетт начал инвестировать в 11 лет, а около 99% его состояния заработано после 50. Не потому что он поумнел к пятидесяти — потому что сложный процент разгоняется медленно, а потом внезапно.<br><br>Правило простое: вторая половина срока приносит больше, чем вся первая. Поэтому спор «начать сейчас или через пять лет» — это спор о самых дорогих годах, просто они в конце.',s:'Расчёты по данным Forbes и Berkshire Hathaway',c:'bfill'},
+{h:'№1',t:'Деньги и сон',b:'В опросах Американской психологической ассоциации деньги десятилетиями держатся в топе источников стресса — стабильно выше работы и здоровья. Хронический денежный стресс тянет за собой сон, давление и отношения.<br><br>Подушка на полгода расходов — самое дешёвое успокоительное на рынке: она не делает богаче, но выключает фоновую тревогу «а вдруг завтра». Здоровье скажет спасибо раньше, чем брокерский счёт.',s:'APA, Stress in America (ежегодный опрос)',c:'pfill'},
+{h:'6 мес',t:'Сначала подушка, потом инвестиции',b:'Базовое правило порядка действий: сперва 3–6 месяцев расходов на вкладе, потом всё остальное — в долгие активы. Подушка защищает не только тебя, но и портфель: сломалась машина — платит вклад, а не проданные на дне акции.<br><br>Кстати, высокие ставки по вкладам — как раз для неё. Подушке — вклад, длинным деньгам — активы. Каждому инструменту своя работа.',s:'База финансового планирования, воспроизводится во всех учебниках',c:'gfill'},
+{h:'20 лет',t:'Почему это вообще работает',b:'Покупая индексный фонд, ты покупаешь кусочек сотен настоящих компаний. Люди ходят в магазины, платят за связь — компании зарабатывают, и часть достаётся владельцам. Тебе.<br><br>Это не ставка в казино, а доля в экономике. Экономика падает и встаёт, но за любые 20 лет подряд американский индекс ещё ни разу не заканчивал в минусе.',s:'Скользящие 20-летние отрезки S&P 500',c:'ofill'}];
+let fq=null;
+function renderFacts(){
+  const unread=FACTS.map((f,i)=>i).filter(i=>!S.facts.includes(i));
+  if(!fq||fq.length!==unread.length||fq.some(i=>S.facts.includes(i)))fq=unread.slice();
+  const left=fq;
+  $('tab2').innerHTML=`<h1>Факты</h1><p class="sub">Мифы против цифр · прочитано ${S.facts.length} из ${FACTS.length}</p>
+  <div class="stack" id="stack"></div><p class="hint-swipe">${left.length?'Свайпни вправо — «понял», влево — отложить вниз колоды':'Всё прочитано. Зёрна в кармане.'}</p>`;
+  const st=$('stack');
+  if(!left.length){st.innerHTML=`<div class="fcard" style="background:var(--gfill)"><div class="fh">🌱</div><div class="ft">Комната пройдена</div><div class="fb">Все ${FACTS.length} карточек прочитаны. Возвращайся после игры — сверишь ощущения с цифрами.</div></div>`;return}
+  left.slice(0,3).reverse().forEach((idx,pos,arr)=>{
+    const f=FACTS[idx],top=pos===arr.length-1;
+    const el=document.createElement('div');
+    el.className='fcard';el.style.background=`var(--${f.c})`;
+    el.style.transform=`scale(${1-(arr.length-1-pos)*.04}) translateY(${(arr.length-1-pos)*-12}px)`;
+    el.innerHTML=`<div class="stamp">ПОНЯЛ</div><div class="fh">${f.h}</div><div class="ft">${f.t}</div><div class="fb">${f.b}</div><div class="fs meta">Откуда это: ${f.s}</div>`;
+    st.appendChild(el);
+    if(top)attachSwipe(el,idx);
+  });
+}
+function attachSwipe(el,idx){
+  let sx=0,dx=0,drag=false;
+  const stamp=el.querySelector('.stamp');
+  const mv=e=>{if(!drag)return;dx=(e.touches?e.touches[0].clientX:e.clientX)-sx;
+    el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    stamp.style.opacity=Math.min(1,Math.max(0,dx/80));};
+  const up=()=>{if(!drag)return;drag=false;el.classList.add('settle');
+    if(dx>90){el.style.transform=`translateX(120vw) rotate(20deg)`;el.style.opacity=0;
+      setTimeout(()=>{S.facts.push(idx);fq=null;save();addSeeds(10,'факт усвоен');renderFacts();renderTree()},350)}
+    else if(dx<-90){el.style.transform=`translateX(-120vw) rotate(-20deg)`;el.style.opacity=0;
+      setTimeout(()=>{if(fq.length>1)fq.push(fq.shift());renderFacts()},350)}
+    else{el.style.transform='';stamp.style.opacity=0;setTimeout(()=>el.classList.remove('settle'),400)}
+    dx=0};
+  const dn=e=>{drag=true;el.classList.remove('settle');sx=e.touches?e.touches[0].clientX:e.clientX};
+  el.addEventListener('touchstart',dn,{passive:true});el.addEventListener('touchmove',mv,{passive:true});el.addEventListener('touchend',up);
+  el.addEventListener('mousedown',dn);window.addEventListener('mousemove',mv);window.addEventListener('mouseup',up);
+}
+/* ---------- GAME ---------- */
+const CASES=[
+{y:'Кейс 1 · 2008',t:'Домино из банков',x:'Осень. Банки падают как домино. Портфель −40%. Новости обещают конец света.',
+ o:['Продать всё','Держать','Докупить'],best:2,ok:1,
+ r:['Ты зафиксировал убыток навсегда. Дно было в марте 2009-го — дальше 10 лет роста, но уже без тебя. −10 монет: комиссия за нервы.','Дно — март 2009, дальше десятилетие роста. Ты досидел и восстановился. +15 монет.','Распродажа века. Купленное на дне выросло сильнее всего. +15 монет и уважение черепахи.']},
+{y:'Кейс 2 · 2013',t:'Смертельная скука',x:'Ничего не происходит. Рынок ползёт на скучные проценты. Друг зовёт в «перспективную крипту, там иксы».',
+ o:['Всё в иксы','Держать план','Докинуть 5% к взносу'],best:2,ok:1,
+ r:['Иксы обернулись минус-иксами, как у большинства. Скучные годы — это большинство лет. −10 монет.','Кто досидел, получил 2013-й: +30% за скучный год. +15 монет.','Скука + дисциплина = лучшая комбинация в этой игре. +15 монет.']},
+{y:'Кейс 3 · март 2020',t:'Мир на паузе',x:'Вирус. Города закрыты. −30% за месяц — быстрейшее падение в истории.',
+ o:['Выйти в кэш','Замереть и ждать','Докупить'],best:2,ok:1,
+ r:['Отскок начался через 23 торговых дня. Ты пропустил лучшие дни года — помнишь карточку про 10 дней из 5000? −10 монет.','Отскок пришёл через 23 торговых дня. Терпение окупилось. +15 монет.','Купил на панике — вырос на отскоке. Так это и работает. +15 монет.']},
+{y:'Кейс 4 · Звезда',t:'Фонд Германа',x:'Фонд Германа обогнал индекс три года подряд! Комиссия всего 2,5%. Переходишь?',
+ o:['Конечно, он гений','Остаться в индексе'],best:1,ok:1,
+ r:['Помнишь карточку про монетку? Через два года Герман отстаёт, а 2,5% капают каждый год независимо от результата. −5 монет в год.','Вчерашний чемпион — чаще везение. А комиссию платишь всегда. +15 монет.']},
+{y:'Кейс 5 · 2022',t:'Падает всё',x:'Акции вниз, облигации вниз. Кажется, диверсификация «сломалась».',
+ o:['Продать, раз не работает','Держать как есть','Ребалансировать'],best:2,ok:1,
+ r:['Золото и денежный рынок в портфеле смягчили яму — для этого их и держат. Ты вышел на дне. −10 монет.','Подушка из золота и коротких облигаций сделала яму мельче. Досидел — восстановился. +10 монет.','Продал подорожавшее золото, докупил подешевевшие акции — классика. Вышел вперёд. +15 монет.']},
+{y:'Кейс 6 · Эйфория',t:'Сосед в плечах',x:'Всё растёт год без остановки. Сосед взял кредит и вложил. Ты чувствуешь себя лохом со своими 30%.',
+ o:['Тоже взять кредит','Держать план','Поднять взнос на разумные 5%'],best:2,ok:1,
+ r:['Плечо на пике — классический способ отдать всё на первой коррекции. Сосед теперь должен банку. −10 монет.','План есть план. Эйфория — худший советчик. +15 монет.','Разумно усилился без кредитов. +15 монет.']},
+{y:'Кейс 7 · Хайп',t:'Та самая акция',x:'Все обсуждают одну компанию. +400% за год. Друг уже купил.',
+ o:['Взять на всё','Пропустить','Взять на 2% портфеля ради интереса'],best:1,ok:2,
+ r:['Одна акция — лотерейный билет. После хайпа большинство «звёзд» складывается в разы. −10 монет.','Индекс уже содержит эту компанию — в правильной пропорции. +15 монет.','Игрушечная доля не убьёт портфель, но и не обогатит. +5 монет за самоконтроль.']},
+{y:'Кейс 8 · 2014',t:'Санкции и заголовки',x:'Рубль падает, санкции, аналитики хоронят рынок в прямом эфире. Портфель красный.',
+ o:['Продать и в валюту под подушку','Держать план','Докупить по плану'],best:2,ok:1,pd:[-10,15,15],
+ r:['Паника по заголовкам — худший советчик: рынок с дивидендами восстановился, а валюта под подушкой тихо усыхала. −10 монет.','Новости продают страх, план продаёт скуку. Скука победила. +15 монет.','Регулярные покупки в плохие годы делают основную доходность десятилетия. +15 монет.']},
+{y:'Кейс 9 · Вклад 20%',t:'Кубышка-искусительница',x:'Ставка по вкладам 20%! Зачем эти ваши акции, если банк платит железно?',
+ o:['Всё на вклад навсегда','Подушку на вклад, план не трогать','Бросить взносы: и так хорошо'],best:1,ok:0,pd:[5,15,-10],
+ r:['Высокая ставка живёт, пока высока инфляция — реально вклад около нуля: сохраняет, не умножает. +5 за консерватизм, но огонёк FIRE отъехал вправо.','Подушка обожает высокие ставки, длинные деньги — активы. Каждому инструменту своя работа. +15 монет.','Пауза во взносах — самый дорогой отпуск: пропущенные годы потом не докупишь. −10 монет.']},
+{y:'Кейс 10 · Премия',t:'Внезапные полмиллиона',x:'Годовая премия упала на карту. Вложить всё сразу страшно — вдруг завтра обвал?',
+ o:['Держать в кэше до удобного момента','Вложить сразу','Частями за полгода'],best:1,ok:2,pd:[-10,15,10],
+ r:['«Удобный момент» — мифическое существо: все ждали, никто не видел. Кэш тем временем худеет. −10 монет.','Статистика за единовременное вложение: рынок чаще растёт, чем падает, время в рынке дороже точки входа. +15 монет.','Частями спокойнее для нервов и почти так же хорошо для кошелька. +10 монет.']},
+{y:'Финал · 20 лет спустя',t:'Подведём итог',x:'Двадцать игровых лет позади. Смотрим, кто ты на этой дистанции.',
+ o:['Показать вердикт'],best:0,ok:0,r:['']}];
+function renderGame(){
+  const done=Object.keys(S.cases).length,i=done;
+  let html=`<h1>Игра</h1><p class="sub">Тренируем нервы на настоящих кризисах · ${Math.min(done,CASES.length-1)} из ${CASES.length-1} кейсов</p>
+  <div class="gbar"><span>Твой счёт</span><span class="coins" id="coinN">${100+coinSum()} монет</span></div>`;
+  if(i>=CASES.length-1&&done>=CASES.length-1){
+    const sc=coinSum();
+    const v=sc>=110?['Ты инвестор','Скучный, богатый — так и задумано. Дерево прокачки ждёт.','gfill']:sc>=40?['Ты почти инвестор','Пара нервных решений, но база усвоена. Перечитай факты про лучшие дни.','ofill']:['Ты паникёр','Вот тебе облигации и обнимашки. Игру можно пройти заново — рынок даёт вторые шансы, в отличие от казино.','pfill'];
+    html+=`<div class="gcase" style="background:var(--${v[2]})"><div class="gyear">Вердикт</div><div class="gtitle">${v[0]}</div><div class="gtext">${v[1]}</div>
+    <button class="btn" style="margin-top:16px" id="gReset">Сыграть заново</button></div>`;
+    $('tab1').innerHTML=html;
+    $('gReset').onclick=async()=>{if(await confirmSheet('Начать заново','Результаты кейсов сбросятся. Зёрна останутся при тебе.','Заново','var(--blue)')){S.cases={};save();renderGame()}};
+    return;
+  }
+  const c=CASES[i];
+  const SPARK=['M0 12 L8 10 L14 15 L20 11 L27 18 L33 24 L38 21 L45 30 L52 34 L58 31 L64 35 L72 28 L80 24 L86 19 L93 14 L100 8',
+'M0 30 L7 28 L13 31 L20 27 L28 29 L35 25 L43 27 L50 24 L58 26 L65 22 L73 24 L80 21 L88 23 L100 19',
+'M0 14 L8 12 L15 15 L22 11 L30 10 L36 20 L41 30 L46 35 L52 26 L58 18 L66 14 L74 12 L82 13 L90 9 L100 7',
+'M0 30 L8 26 L15 22 L22 18 L30 14 L38 12 L46 15 L54 13 L62 17 L70 16 L78 20 L86 22 L94 25 L100 26',
+'M0 10 L8 12 L15 16 L22 14 L30 20 L38 24 L45 28 L52 26 L60 30 L68 28 L76 26 L84 27 L92 24 L100 25',
+'M0 34 L10 32 L20 31 L30 28 L40 26 L50 22 L60 18 L70 13 L80 9 L90 6 L100 3',
+'M0 32 L10 30 L20 28 L30 22 L40 12 L48 6 L54 10 L60 22 L68 30 L78 32 L88 31 L100 33',
+'M0 10 L8 13 L16 18 L24 22 L32 26 L40 24 L48 28 L56 25 L64 21 L72 19 L80 16 L88 15 L100 12',
+'M0 24 L10 23 L20 24 L30 22 L40 23 L50 21 L60 22 L70 20 L80 21 L90 19 L100 20',
+'M0 30 L10 29 L20 30 L30 28 L40 27 L45 18 L50 14 L58 15 L66 12 L76 13 L86 10 L100 8'];
+  const optColor=t=>/Прода|кэш|кредит|иксы|на всё|гений|Бросить|навсегда/.test(t)?['var(--pfill)','SELL']:/Докуп|Вложить/.test(t)?['var(--gfill)','BUY']:/Держать|Замереть|Остаться|Пропустить|план|Подушк|Частями/.test(t)?['var(--bfill)','HOLD']:['var(--gfill)','BUY'];
+  html+=`<div class="gcase"><div class="gyear">${c.y}</div><div class="gtitle">${c.t}</div>
+  ${i<CASES.length-1?`<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${SPARK[i]} L100 40 L0 40 Z" fill="var(--orange)" opacity=".14" stroke="none"/><path d="${SPARK[i]}" stroke="var(--orange)"/></svg>`:''}
+  <div class="gtext">${c.x}</div>
+  ${c.o.map((o,j)=>{const[bg,tag]=optColor(o);return `<button class="gopt" style="background:${bg}" data-j="${j}">${o}${i<CASES.length-1?`<span class="tag">${tag}</span>`:''}</button>`}).join('')}
+</div>`;
+  $('tab1').innerHTML=html;
+  const opts=$('tab1').querySelectorAll('.gopt');
+  let picked=false;
+  opts.forEach(b=>b.onclick=()=>{
+    if(picked)return;
+    const j=+b.dataset.j,c2=CASES[i];
+    const delta=c2.pd?c2.pd[j]:(j===c2.best?15:(j===c2.ok?(i===6?5:15):-10));
+    S.cases[i]=delta;save();
+    if(i===CASES.length-1){renderGame();return}
+    picked=true;
+    const good=delta>0,seeds=good?15:5;
+    opts.forEach(o=>{o.classList.add(o===b?(good?'good':'bad'):'dim')});
+    $('coinN').textContent=(100+coinSum())+' монет';
+    addSeeds(seeds,'',true);
+    setTimeout(()=>{
+      openSheet(good?'Верное чутьё':'Урок оплачен',
+        `<p style="font-size:15px;line-height:1.5;color:var(--ink2)">${c2.r[j]}</p>
+         <div class="hero seedpop" style="color:var(--${good?'green':'pink'});margin-top:14px">${delta>0?'+':''}${delta} <span style="font-size:20px;color:var(--mut)">монет</span></div>
+         <p class="meta" style="margin-top:4px">+${seeds} 🌱 ${good?'решение принято':'за смелость'}</p>`,
+        `<button class="btn ${good?'':'blue'}" id="gNext">Дальше</button>`);
+      const adv=()=>{closeSheet();$('shX').onclick=closeSheet;$('scrim').onclick=closeSheet;setTimeout(()=>{renderGame();renderTree()},200)};
+      $('gNext').onclick=adv;$('shX').onclick=adv;$('scrim').onclick=adv;
+    },420);
+  });
+}
+const coinSum=()=>Object.values(S.cases).reduce((a,b)=>a+b,0);
+/* ---------- TREE ---------- */
+const TREE=[
+{n:'Основы',nodes:[
+ {t:'Сложный процент',m:'Прочитай 1 факт',ok:()=>S.facts.length>=1,d:'Проценты на проценты: вторая половина срока приносит больше первой. Поэтому главное — начать.'},
+ {t:'Инфляция',m:'Прочитай 3 факта',ok:()=>S.facts.length>=3,d:'Цены растут на 5–8% в год. Всё, что лежит без дела, тает. Считай в реальных деньгах.'},
+ {t:'Индекс против матраса',m:'Прочитай 5 фактов',ok:()=>S.facts.length>=5,d:'Индекс РФ за 20 лет: +182% сверх инфляции. Матрас: минус половина. Вот и весь спор.'},
+ {t:'Автоповышение взноса',m:'Прочитай все факты',ok:()=>S.facts.length>=FACTS.length,d:'Индексируй взнос на инфляцию, иначе он усыхает незаметно — по проценту в год.'}]},
+{n:'Хладнокровие',nodes:[
+ {t:'Просадка — это распродажа',m:'Пройди 1 кейс',ok:()=>Object.keys(S.cases).length>=1,d:'Падение рынка — скидка для того, кто покупает регулярно. Страшно значит дёшево.'},
+ {t:'Лучшие дни прячутся рядом с худшими',m:'Пройди 3 кейса',ok:()=>Object.keys(S.cases).length>=3,d:'Пропустил 10 лучших дней из 5000 — потерял половину результата. Не выходи из рынка.'},
+ {t:'Ребалансировка',m:'Пройди 5 кейсов',ok:()=>Object.keys(S.cases).length>=5,d:'Раз в год продай подорожавшее, докупи подешевевшее. Дисциплина на автопилоте.'},
+ {t:'Скука — суперспособность',m:'Пройди все кейсы',ok:()=>Object.keys(S.cases).length>=CASES.length-1,d:'Хороший портфель скучен, как стиральная машина. Развлекайся где-нибудь ещё.'}]},
+{n:'Конструктор',nodes:[
+ {t:'Акции + облигации',m:'Накопи 50 зёрен',ok:()=>S.seeds>=50,d:'Акции — двигатель, облигации — тормоза. Пропорция отражает твой характер, а не прогнозы.'},
+ {t:'Золото и защита',m:'Накопи 100 зёрен',ok:()=>S.seeds>=100,d:'Золото не растит капитал, но смягчает ямы вроде 2022-го. Страховка, не мотор.'},
+ {t:'Комиссии на своих цифрах',m:'Накопи 150 зёрен',ok:()=>S.seeds>=150,d:'Комиссия 1% съедает треть капитала за 20+ лет. Смотри на неё раньше, чем на доходность.'},
+ {t:'Ленивый инвестор',m:'Открой всё остальное',ok:()=>S.facts.length>=FACTS.length&&Object.keys(S.cases).length>=CASES.length-1&&S.seeds>=150,d:'Все навыки собраны: план, взнос, индекс, спокойствие. Осталось лет двадцать практики.'}]}];
+function renderTree(){
+  if(!$('tab3'))return;
+  $('tab3').innerHTML=`<h1>Дерево</h1><p class="sub">Твой путь от мифов до навыков</p>
+  <div class="seedbar"><div><div class="meta">Зёрна</div><div class="n" id="seedTop">${S.seeds}</div></div><div class="meta" style="text-align:right">+10 за факт<br>+15 за верный ход в игре</div></div>
+  ${TREE.map(b=>`<div class="branch"><h2>${b.n}</h2>${b.nodes.map(nd=>{const d=nd.ok();
+   return `<div class="node ${d?'done':'lock'}"><div class="ic">${d?'✓':'🔒'}</div><div><div class="nt">${nd.t}</div><div class="nm">${d?'Открыто':nd.m}</div></div></div>`}).join('')}</div>`).join('')}
+  <p class="disc">Тапни навык — расскажем, что он даёт. Полностью открытое дерево = сертификат ленивого инвестора (в следующей версии).</p>`;
+  const FLAT=TREE.flatMap(b=>b.nodes);
+  $('tab3').querySelectorAll('.node').forEach((el,k)=>el.onclick=()=>{const nd=FLAT[k];toast(nd.ok()?nd.d:'🔒 '+nd.m+'. '+nd.d)});
+}
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabbar button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');$('tab'+b.dataset.t).classList.add('on');
+  [renderForecast,renderGame,renderFacts,renderTree][+b.dataset.t]();
+});
+/* ---------- init ---------- */
+buildOB();renderForecast();renderGame();renderFacts();renderTree();
+</script>
+</body>
+</html>
